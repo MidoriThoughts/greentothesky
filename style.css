@@ -1,0 +1,12 @@
+/* The Universal Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #0b131a; /* Your dark aesthetic background */
+    color: #e2e8f0;            /* Off-white text for easy reading */
+    font-family: system-ui, sans-serif;
+}
