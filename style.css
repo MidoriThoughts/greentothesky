@@ -1,12 +1,43 @@
-/* The Universal Reset */
+/* 1. Global Reset: Clears out default browser spacing inconsistencies */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+/* 2. Global Variables: Store your hex colors here to make updates easy later */
+:root {
+    --bg-dark: #06160c;
+    --text-light: #e2e8f0;
+    --accent-green: #3aa15f;
+    --text-muted: #648b70;
+}
+
+/* 3. Base Body Elements */
 body {
-    background-color: #0b131a; /* Your dark aesthetic background */
-    color: #e2e8f0;            /* Off-white text for easy reading */
-    font-family: system-ui, sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    font-family: system-ui, -apple-system, sans-serif;
+    line-height: 1.6;
+    padding: 40px; /* Gives your layout some breathing room from the screen edge */
+}
+
+/* 4. Text Styling */
+h1 {
+    color: var(--accent-green);
+    font-size: 1.8rem;
+    margin-bottom: 40px;
+}
+
+h2 {
+    font-size: 3rem;
+    max-width: 600px;
+    line-height: 1.2;
+    margin-bottom: 16px;
+}
+
+.hero-section p {
+    color: var(--text-muted);
+    font-size: 1.2rem;
+    max-width: 500px;
 }

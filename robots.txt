@@ -1,0 +1,19 @@
+# Block OpenAI's training bot
+User-agent: GPTBot
+Disallow: /
+
+# Block Anthropic's Claude bot
+User-agent: ClaudeBot
+Disallow: /
+
+# Block Google's AI training bot
+User-agent: Google-Extended
+Disallow: /
+
+# Block Common Crawl
+User-agent: CCBot
+Disallow: /
+
+# Block Perplexity AI
+User-agent: PerplexityBot
+Disallow: /
