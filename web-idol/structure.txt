@@ -1,0 +1,31 @@
+ai summary i just kept going insane okay? okay
+
+1. index.html (The Container)
+
+• Job: The webpage itself. It loads your stylesheet (style.css), pulls in the p5.js library, and loads your JavaScript files in the right order (ChartData → InputManager → Playfield → sketch).
+• When you touch it: Almost never—only if you add a brand-new .js file or load a custom Google Font.
+
+2. style.css (The Page Rules)
+
+• Job: Forces the browser window to stay locked at full-screen with zero white margins or unwanted scrollbars.
+• When you touch it: Almost never, unless you want to change the page's outer background color.
+
+3. ChartData.js (The Sheet Music)
+
+• Job: Pure data—zero logic or drawing. It stores the arrays of note timestamps, lanes, types ("tap", "flick", "hold"), and curve paths for each song.
+• When you touch it: Whenever you are charting a song or tweaking note placements.
+
+4. InputManager.js (The Controller)
+
+• Job: Listens directly to your keyboard hardware (KeyD, KeyF, KeyJ, KeyK), tracks which keys are currently held down (this.states), and notifies sketch.js (handleLaneHit) the exact instant a key is freshly pressed.
+• When you touch it: Only if you add custom keybinds later.
+
+5. Playfield.js (The Artist — Visuals & Layout Math Only)
+
+• Job: It only draws what sketch.js tells it to draw, and calculates screen sizes (gridX, laneWidth, judgeY, playerW). It does not track score, combo, menus, or whether you hit/missed a note—it just reads numbers handed to it and paints rectangles, cosine curves, and the retro video player box.
+• When you touch it: When you tweak how notes look, adjust lane sizes/positions, or swap shapes for your Figma PNG assets.
+
+6. sketch.js (The Director — Game Rules, Clock & Screens)
+
+• Job: Runs the whole game. It manages which screen you're on ("menu", "select", "play"), advances gameTimeline, judges whether your taps/holds/flicks hit or missed, tracks your combo, and tells Playfield what to draw every frame.
+• When you touch it: Whenever you change game rules, scoring, menus, or audio playback.
