@@ -9,17 +9,15 @@
 :root {
     --bg-dark: #06160c;
     --text-light: #e2e8f0;
-    --accent-green: #3aa15f;
-    --text-muted: #648b70;
+    --accent-green: #57c280;
 }
 
 /* 3. Base Body Elements */
 body {
     background-color: var(--bg-dark);
     color: var(--text-light);
-    font-family: system-ui, -apple-system, sans-serif;
+    font-family: 'Noto Sans Coptic', sans-serif, 'Bitter', sans-serif;
     line-height: 1.6;
-    padding: 40px; /* Gives your layout some breathing room from the screen edge */
 }
 
 /* 4. Text Styling */
@@ -40,4 +38,62 @@ h2 {
     color: var(--text-muted);
     font-size: 1.2rem;
     max-width: 500px;
+}
+
+/* 5. Navigation Bar */
+.topnav {
+    display: flex;
+    justify-content: flex-end; /* Pushes the links to the right side */
+    align-items: center;
+    gap: 16px; /* Adds 16px of space strictly between each pill */
+    background-color: #ddf1e5;
+    padding: 16px 40px;
+}
+
+.topnav a {
+    color: var(--accent-green);
+    text-align: center;
+    padding: 10px 20px; /* Inner padding inside each pill */
+    text-decoration: none;
+    font-size: 17px;
+    border-radius: 9999px; /* Keeps the pill shape smooth on hover */
+    transition: background-color 0.2s, color 0.2s; /* Optional smooth hover effect */
+}
+
+.topnav a:hover {
+    background-color: #57c280;
+    color: black;
+}
+
+.topnav a.active {
+    background-color: var(--accent-green);
+    color: black;
+}
+
+.portfolio-container {
+    padding-top: 50px;
+    padding-left: 250px;
+    padding-right: 50px;
+}
+
+.content-wrapper {
+    padding: 40px;
+}
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+}
+
+.project-card {
+    background-color: #0d2817;
+    border: 1px solid var(--text-muted);
+    border-radius: 16px;
+    padding: 24px;
+}
+
+.project-card h3 {
+    color: var(--accent-green);
+    margin-bottom: 8px;
 }
