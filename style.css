@@ -16,7 +16,7 @@
 body {
     background-color: var(--bg-dark);
     color: var(--text-light);
-    font-family: 'Noto Sans Coptic', sans-serif, 'Bitter', sans-serif;
+      font-family: "Noto Sans Coptic", sans-serif, 'Bitter', serif;
     line-height: 1.6;
 }
 
@@ -25,6 +25,7 @@ h1 {
     color: var(--accent-green);
     font-size: 1.8rem;
     margin-bottom: 40px;
+    font-family: "Noto Sans Coptic", sans-serif;
 }
 
 h2 {
@@ -32,12 +33,14 @@ h2 {
     max-width: 600px;
     line-height: 1.2;
     margin-bottom: 16px;
+    font-family: "Noto Sans Coptic", sans-serif;
 }
 
 .hero-section p {
     color: var(--text-muted);
     font-size: 1.2rem;
     max-width: 500px;
+    font-family: "Bitter", serif;
 }
 
 /* 5. Navigation Bar */
