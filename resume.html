@@ -1,16 +1,40 @@
-<main class="resume-container">
-  <div class="resume-header">
-    <h1>Resume</h1>
-    <!-- 'download' triggers an instant save; 'target="_blank"' acts as a clean fallback -->
-    <a href="/assets/files/Nat Hem - Resume.docx.pdf" download="FirstName-LastName-Resume.pdf" class="download-btn">
-      Download PDF
-    </a>
-  </div>
+<!DOCTYPE html>
+<html lang="en">
 
-  <div class="pdf-wrapper">
-    <iframe 
-      src="/assets/files/Nat Hem-Resume.docx.pdf#view=FitH" 
-      title="Resume PDF">
-    </iframe>
-  </div>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Greentothesky | Resume</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,100..900;1,100..900&family=Noto+Sans+Coptic&display=swap" rel="stylesheet">
+
+    <!-- Notice the ?v=3 so your browser loads the new resume CSS -->
+    <link rel="stylesheet" href="style.css?v=3">
+</head>
+<body>
+
+<div class="topnav">
+    <a href="index.html">Home</a>
+    <a href="index.html#about">About</a>
+    <a href="portfolio.html">Portfolio</a>
+    <a class="active" href="resume.html">Resume</a>
+    <a href="index.html#contact">Contact</a>
+</div>
+
+<main class="portfolio-container">
+    <header class="resume-header">
+        <h1>Resume</h1>
+        <!-- Update 'resume.pdf' below to match your exact PDF filename -->
+        <a href="resume.pdf" download="Nat-Resume.pdf" class="download-btn">Download PDF</a>
+    </header>
+
+    <section class="pdf-wrapper">
+        <iframe src="resume.pdf#view=FitH" title="Nat Resume PDF"></iframe>
+    </section>
 </main>
+
+<script src="script.js"></script>
+</body>
+</html>
