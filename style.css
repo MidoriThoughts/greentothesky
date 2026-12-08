@@ -110,15 +110,16 @@ h2 {
 
 .download-btn {
     padding: 0.65rem 1.25rem;
-    background-color: #111;
+    background-color: #0f7737;
     color: #fff;
     text-decoration: none;
     border-radius: 6px;
     font-weight: 600;
+    transition: background-color 0.2s, color 0.2s;
 }
 
 .download-btn:hover {
-    background-color: #333;
+    background-color: var(--accent-green);
 }
 
 .pdf-wrapper {
@@ -135,3 +136,6 @@ h2 {
     border: none;
 }
 
+.resume-container {
+    padding: 90px;
+}
