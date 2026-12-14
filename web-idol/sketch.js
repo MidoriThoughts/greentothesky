@@ -10,7 +10,7 @@ let currentChart = [];
 let songStarted = false
 let audioStartTime = 0;
 let highScores = JSON.parse(localStorage.getItem("webIdolHighScores")) || {};
-let recordMode = false;
+let recordMode = true;
 let recordedNotes = [];
 let recordSpeed = 0.75;
 
