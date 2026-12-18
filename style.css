@@ -1,4 +1,4 @@
-/* 1. Global Reset*/
+/* 1. Global Reset */
 * {
     margin: 0;
     padding: 0;
@@ -9,6 +9,7 @@
 :root {
     --bg-dark: #06160c;
     --text-light: #e2e8f0;
+    --text-muted: #94a3b8;
     --accent-green: #57c280;
 }
 
@@ -16,7 +17,7 @@
 body {
     background-color: var(--bg-dark);
     color: var(--text-light);
-      font-family: "Noto Sans Coptic", sans-serif, 'Bitter', serif;
+    font-family: "Noto Sans Coptic", "Bitter", sans-serif;
     line-height: 1.6;
 }
 
@@ -46,9 +47,9 @@ h2 {
 /* 5. Navigation Bar */
 .topnav {
     display: flex;
-    justify-content: flex-end; /* Pushes the links to the right side */
+    justify-content: flex-end;
     align-items: center;
-    gap: 16px; /* Adds 16px of space strictly between each pill */
+    gap: 16px;
     background-color: #ddf1e5;
     padding: 16px 40px;
 }
@@ -56,11 +57,11 @@ h2 {
 .topnav a {
     color: var(--accent-green);
     text-align: center;
-    padding: 10px 20px; /* Inner padding inside each pill */
+    padding: 10px 20px;
     text-decoration: none;
     font-size: 17px;
-    border-radius: 9999px; /* Keeps the pill shape smooth on hover */
-    transition: background-color 0.2s, color 0.2s; /* Optional smooth hover effect */
+    border-radius: 9999px;
+    transition: background-color 0.2s, color 0.2s;
 }
 
 .topnav a:hover {
@@ -73,6 +74,7 @@ h2 {
     color: black;
 }
 
+/* 6. Home / General Page Wrappers */
 .portfolio-container {
     padding-top: 50px;
     padding-left: 250px;
@@ -83,24 +85,374 @@ h2 {
     padding: 40px;
 }
 
-.projects-grid {
+/* =========================================
+   7. FIGMA PORTFOLIO WORKSPACE
+   ========================================= */
+.figma-workspace {
+    display: flex;
+    align-items: flex-start;
+    padding-top: 24px;
+    padding-left: 20px;
+    height: calc(100vh - 76px);
+    overflow: hidden;
+}
+
+/* Overlapping Yellow Folder Tabs */
+.figma-tabs {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 110px;
+    margin-right: -12px;
+    z-index: 5;
+    flex-shrink: 0;
+}
+
+.figma-tab {
+    width: 175px;
+    height: 115px;
+    padding: 14px 18px;
+    background-color: #f7d354;
+    color: #2b2610;
+    border: none;
+    border-radius: 0;
+    font-family: inherit;
+    font-size: 1.4rem;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-start;
+    cursor: pointer;
+    box-shadow: -4px 4px 10px rgba(0, 0, 0, 0.45);
+    transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.figma-tab:not(.active) {
+    background-color: #e5c143;
+    transform: translateX(-6px);
+}
+
+.figma-tab.active {
+    background-color: #ffe066;
+    transform: translateX(0);
+    z-index: 6;
+}
+
+/* Dark Olive Green Board */
+.figma-board {
+    flex: 1;
+    height: 100%;
+    background-color: #233300;
+    border-top-left-radius: 14px;
+    padding: 24px 20px 0 32px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Top Bar (#/total + Search + Sort) */
+/* Top Bar (#/total + Search + Custom Filter Dropdown) */
+.figma-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    padding-right: 64px; /* Pulls Search & Filter inward to the left, aligned with grid edge */
+}
+
+.figma-counter {
+    background-color: #d6e2c3;
+    color: #233300;
+    width: 175px;
+    height: 64px;
+    border-radius: 8px;
+    padding: 0 18px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 1.2rem;
+    font-weight: 500;
+}
+
+.drafting-icon {
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.figma-controls {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.figma-search {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.figma-search input {
+    background-color: #D8F2E4;
+    color: #111;
+    border: none;
+    border-radius: 6px;
+    height: 38px;
+    width: 175px;
+    padding: 0 36px 0 12px;
+    font-size: 1.05rem;
+    font-family: inherit;
+    outline: none;
+}
+
+.figma-search input::placeholder {
+    color: #111;
+}
+
+.search-svg {
+    position: absolute;
+    right: 10px;
+    width: 18px;
+    height: 18px;
+    pointer-events: none;
+}
+
+/* Custom Dropdown Menu (Replaces Apple OS Select) */
+.custom-dropdown {
+    position: relative;
+    z-index: 20;
+}
+
+.dropdown-trigger {
+    background-color: #D8F2E4;
+    color: #111;
+    border: none;
+    border-radius: 6px;
+    height: 38px;
+    min-width: 165px;
+    padding: 0 14px;
+    font-size: 1.05rem;
+    font-family: inherit;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.dropdown-trigger:hover {
+    background-color: #D8F2E4;
+}
+
+.sort-icon {
+    width: 14px;
+    height: 14px;
+    transition: transform 0.2s ease;
+}
+
+.custom-dropdown.open .sort-icon {
+    transform: rotate(180deg);
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    min-width: 190px;
+    background-color: #D8F2E4;
+    border: 2px solid #233300;
+    border-radius: 8px;
+    list-style: none;
+    padding: 6px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+    display: none;
+}
+
+.custom-dropdown.open .dropdown-menu {
+    display: block;
+}
+
+.dropdown-item {
+    padding: 8px 12px;
+    color: #1c2803;
+    font-size: 0.98rem;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.dropdown-item:hover {
+    background-color: #d7edd5;
+}
+
+.dropdown-item.active {
+    background-color: #233300;
+    color: #ffe066;
+    font-weight: 600;
+}
+
+/* Scrollable Grid + Fixed-Size Flush Green Scroll Handle */
+.figma-scroll-wrapper {
+    flex: 1;
+    display: flex;
+    gap: 20px;
+    overflow: hidden;
+    padding-bottom: 24px;
+    padding-right: 12px;
+}
+
+.figma-scroll-container {
+    flex: 1;
+    overflow-y: auto;
+    padding-top: 8px;
+    padding-bottom: 24px;
+    scrollbar-width: none;
+}
+
+
+.figma-scroll-container::-webkit-scrollbar {
+    display: none; /* Hides native Chrome/Safari scrollbar */
+}
+
+.custom-scrollbar-track {
+    width: 16px;
+    height: 100%;
+    background-color: #7c7c7c;
+    border-radius: 8px;
+    position: relative;
+    flex-shrink: 0;
+    cursor: pointer;
+}
+
+.custom-scrollbar-thumb {
+    width: 100%;       /* Fills full width of grey track—no grey outline */
+    height: 72px;      /* Fixed pill height matching your Figma mockup */
+    background-color: #27a83c;
+    border-radius: 8px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    cursor: grab;
+    transition: background-color 0.15s ease;
+}
+
+.custom-scrollbar-thumb:hover,
+.custom-scrollbar-thumb:active {
+    background-color: #2fc447;
+}
+
+/* 3-Column Card Grid */
+.figma-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 24px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
 }
 
-.project-card {
-    background-color: #0d2817;
-    border: 1px solid var(--text-muted);
-    border-radius: 16px;
-    padding: 24px;
+/* Card Container (Locked to exact same ratio as empty slots—zero bottom gap) */
+.figma-card {
+    position: relative;
+    aspect-ratio: 16 / 11;
+    background-color: #d9d9d9;
+    border-radius: 8px;
+    overflow: hidden;
+    display: block;
+    text-decoration: none;
+    border: 4px solid transparent;
+    transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
 }
 
-.project-card h3 {
-    color: var(--accent-green);
-    margin-bottom: 8px;
+.figma-card:hover {
+    transform: translateY(-4px);
+    border-color: #e0826d;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45);
 }
 
+/* Thumbnail Wrapper fills 100% of card */
+.figma-card-thumb {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.figma-card-thumb > img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.figma-card-gleam {
+    position: absolute;
+    inset: 0;
+    background: url("assets/icons/card_gleam.svg") center / cover no-repeat;
+    pointer-events: none;
+    z-index: 3;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.figma-card:hover .figma-card-gleam {
+    opacity: 1;
+}
+
+/* Bottom Title Box (Overlaid at bottom & hidden until hover) */
+.figma-card-title {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #161f08;
+    color: #f2f4ef;
+    padding: 12px 16px;
+    font-size: 1.2rem;
+    font-weight: 400;
+    line-height: 1.25;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    z-index: 4;
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.figma-card:hover .figma-card-title {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Empty Placeholder Slots (Matches populated card dimensions cleanly) */
+.figma-card.empty-slot {
+    aspect-ratio: 16 / 11;
+    border-color: transparent;
+    pointer-events: none;
+}
+
+.figma-card > img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.figma-badges {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    display: flex;
+    gap: 8px;
+    z-index: 2;
+}
+
+.figma-badge-img {
+    width: 32px;
+    height: 32px;
+    display: block;
+    filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.55));
+}
+
+/* 8. Resume Page Styles */
 .resume-header {
     display: flex;
     justify-content: space-between;

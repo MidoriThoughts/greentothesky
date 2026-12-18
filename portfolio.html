@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Portfolio | Greentothesky</title>
-    <link rel="stylesheet" href="style.css?v=3">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
@@ -16,22 +16,58 @@
         <a href="#contact">Contact</a>
     </nav>
 
-    <main class="portfolio-container">
-        <header>
-            <h1>my work</h1>
-        </header>
+    <main class="figma-workspace">
+        <!-- Left Folder Tabs -->
+        <aside class="figma-tabs">
+            <button class="figma-tab active" data-tab="professional">Professional</button>
+            <button class="figma-tab" data-tab="playground">Playground</button>
+        </aside>
 
-        <section class="projects-grid">
-            <div class="project-card">
-                <h3>Project One</h3>
-                <p>Short description of what you built.</p>
-            </div>
-            <div class="project-card">
-                <h3>Project Two</h3>
-                <p>Short description of what you built.</p>
+        <!-- Main Dark Olive Board -->
+        <section class="figma-board">
+            <!-- Top Bar -->
+            <header class="figma-topbar">
+                <div class="figma-counter">
+                    <img src="assets/icons/card_icon.svg" alt="" class="drafting-icon">
+                    <span id="projectCount"># / total</span>
+                </div>
+
+                <div class="figma-controls">
+                    <!-- Search Input -->
+                    <div class="figma-search">
+                        <input type="text" id="searchInput" placeholder="Search" aria-label="Search projects">
+                        <img src="assets/icons/magnify_icon.svg" alt="" class="search-svg">
+                    </div>
+
+                    <!-- Custom Styled Dropdown (Replaces native OS select) -->
+                    <div class="custom-dropdown" id="filterDropdown">
+                        <button type="button" class="dropdown-trigger" id="dropdownTrigger" aria-expanded="false">
+                            <span id="dropdownLabel">Sort</span>
+                            <img src="assets/icons/triangle_icon.svg" alt="" class="sort-icon">
+                        </button>
+                        <ul class="dropdown-menu" id="dropdownMenu" role="listbox">
+                            <li class="dropdown-item active" data-value="ALL">All Projects</li>
+                            <li class="dropdown-item" data-value="BR">Brand Design</li>
+                            <li class="dropdown-item" data-value="UI">UI Design</li>
+                            <li class="dropdown-item" data-value="GD">Graphic Design</li>
+                            <li class="dropdown-item" data-value="CS">Game / CS Design</li>
+                        </ul>
+                    </div>
+                </div>
+            </header>
+
+            <!-- 3-Column Grid + Fixed-Size Custom Scrollbar -->
+            <div class="figma-scroll-wrapper">
+                <div class="figma-scroll-container" id="scrollContainer">
+                    <div class="figma-grid" id="projectsGrid"></div>
+                </div>
+                <div class="custom-scrollbar-track" id="scrollTrack">
+                    <div class="custom-scrollbar-thumb" id="scrollThumb"></div>
+                </div>
             </div>
         </section>
     </main>
 
+    <script src="portfolio.js"></script>
 </body>
 </html>
