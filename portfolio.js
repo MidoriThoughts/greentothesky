@@ -1,6 +1,6 @@
 const projects = [
     {
-        title: "Joseph Business Cards",
+        title: "Joseph Brand Identity",
         category: "professional",
         tags: ["BR", "GD"],
         date: "2026-11-01",
