@@ -5,7 +5,7 @@ const projects = [
         tags: ["BR", "GD"],
         date: "2026-11-01",
         image: "assets/images/brand/joseph/mockups/JosephMockupBusinessCard.png",
-        link: "project-joseph.html"
+        link: "projects/project-joseph.html"
     }
     // Add more projects here
 ];
@@ -60,7 +60,7 @@ function renderProjects() {
     `).join("");
 
 
-    const minSlots = 9;
+    const minSlots = 12;
     const emptyCount = Math.max(0, minSlots - filtered.length);
     for (let i = 0; i < emptyCount; i++) {
         cardsHTML += `<div class="figma-card empty-slot"></div>`;
